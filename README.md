@@ -2,7 +2,21 @@
 
 A lightweight, mobile-first, bilingual (Arabic / English) Link-in-Bio page designed as an official digital extension of **Rdwan Fitness** (`https://coach-rdwan.coach-rise.workers.dev`).
 
-This project is completely independent from the existing Rdwan Fitness Cloudflare Worker and builds to static HTML/CSS/JS assets for **Cloudflare Pages**.
+This project is completely independent from the existing `coach-rdwan` Cloudflare Worker and deploys as a pure static-assets site through **Cloudflare Workers Builds** and **Workers Static Assets**.
+
+## Deployment Architecture
+
+```text
+GitHub → Workers Builds → npm run build → dist/ → npx wrangler deploy
+```
+
+- **Project / Worker name:** `rdwan-link-in-bio`
+- **Build command:** `npm run build`
+- **Deploy command:** `npx wrangler deploy`
+- **Preview command:** `npx wrangler preview`
+- **Static Assets directory:** `./dist`
+- **SPA fallback:** `not_found_handling = "single-page-application"` (native in `wrangler.toml`)
+- **Runtime code / backend:** None (pure static assets; no `main` script or `assets.binding`)
 
 ## Target Production Domain
 
@@ -32,10 +46,9 @@ This project is completely independent from the existing Rdwan Fitness Cloudflar
 ```text
 rdwan-link-in-bio/
 ├── docs/
-│   └── CLOUDFLARE-DEPLOYMENT.md   # Manual Cloudflare Pages & DNS steps
+│   └── CLOUDFLARE-DEPLOYMENT.md   # Cloudflare Workers Static Assets deployment guide
 ├── public/
-│   ├── _headers                   # Security & caching headers for Cloudflare Pages
-│   ├── _redirects                 # Static fallback routing
+│   ├── _headers                   # Security & caching headers for Workers Static Assets
 │   ├── favicon.ico                # Authentic Rdwan favicon
 │   └── images/
 │       ├── gym-background.webp    # Optimized gym backdrop texture (56 KB)
@@ -62,7 +75,7 @@ rdwan-link-in-bio/
 ├── jsconfig.json
 ├── package.json
 ├── vite.config.js
-└── wrangler.toml                  # Cloudflare Pages static output metadata
+└── wrangler.toml                  # Cloudflare Workers Static Assets configuration
 ```
 
 ## Local Development & Build
@@ -71,16 +84,16 @@ rdwan-link-in-bio/
 # Install dependencies
 npm install
 
-# Run local dev server
+# Run local dev server (http://localhost:5173/)
 npm run dev
 
 # Build static production output into dist/
 npm run build
 
-# Preview built output locally
+# Preview built output locally (http://localhost:4173/)
 npm run preview
 ```
 
 ## Deployment
 
-See [docs/CLOUDFLARE-DEPLOYMENT.md](docs/CLOUDFLARE-DEPLOYMENT.md) for the exact manual steps to deploy `dist/` to Cloudflare Pages and connect `rdwan.coachrisepro.com`.
+See [docs/CLOUDFLARE-DEPLOYMENT.md](docs/CLOUDFLARE-DEPLOYMENT.md) for the exact Cloudflare Workers Builds & Static Assets setup and custom domain steps for `rdwan.coachrisepro.com`.
