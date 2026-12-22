@@ -320,6 +320,27 @@ html[lang="ar"] .bio-wordmark {
   object-position: 50% 50%;
 }
 
+/* Two-line profile bio below avatar */
+.bio-role {
+  margin: 0;
+  font-family: var(--font-display-family);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--foreground);
+}
+
+.bio-specialty {
+  margin: 0;
+  font-family: var(--font-outfit);
+  font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--text-secondary);
+  unicode-bidi: isolate;
+}
+
 /* Main link cards (surface-card / surface-card-featured treatment) */
 .link-card {
   position: relative;
@@ -401,6 +422,7 @@ html[lang="ar"] .bio-wordmark {
   min-inline-size: 0;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 0.1875rem;
 }
 
@@ -411,6 +433,12 @@ html[lang="ar"] .bio-wordmark {
   font-weight: 700;
   line-height: 1.3;
   color: var(--foreground);
+}
+
+.link-card__title[dir="ltr"],
+.link-card__desc[dir="ltr"] {
+  font-family: var(--font-outfit);
+  unicode-bidi: isolate;
 }
 
 .link-card__desc {
@@ -509,6 +537,7 @@ html[dir="rtl"] .link-card:hover .link-card__arrow {
   min-inline-size: 0;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 0.0625rem;
 }
 

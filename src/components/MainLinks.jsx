@@ -19,8 +19,20 @@ export function MainLinks({ content }) {
               <span className="link-card__icon">{getLinkIcon(link.icon)}</span>
 
               <span className="link-card__body">
-                <span className="link-card__title">{link.title}</span>
-                <span className="link-card__desc">{link.description}</span>
+                <span
+                  className="link-card__title"
+                  dir={link.titleDir}
+                  lang={link.titleLang}
+                >
+                  {link.title}
+                </span>
+                <span
+                  className="link-card__desc"
+                  dir={link.descriptionDir}
+                  lang={link.descriptionLang}
+                >
+                  {link.description}
+                </span>
               </span>
 
               <span className="link-card__arrow">
